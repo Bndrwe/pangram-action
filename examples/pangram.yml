@@ -1,0 +1,16 @@
+# Save as .github/workflows/pangram.yml
+name: Pangram AI text check
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  pangram:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Bndrwe/pangram-action@v1
+        with:
+          pangram-api-key: ${{ secrets.PANGRAM_API_KEY }}
+          # fail-threshold: "0.8"   # optional: fail the check at >= 80% AI

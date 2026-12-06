@@ -1,0 +1,10 @@
+{
+  "name": "pangram-action",
+  "version": "1.0.0",
+  "description": "Flag AI-written text in pull requests with Pangram",
+  "main": "src/index.js",
+  "bin": { "pangram-check": "src/cli.js" },
+  "scripts": { "test": "node --test test/run.test.js" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

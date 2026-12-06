@@ -1,0 +1,55 @@
+name: "Pangram AI Text Check"
+description: "Flag AI-written text in pull requests with Pangram"
+author: "Andrew"
+branding:
+  icon: "eye"
+  color: "purple"
+
+inputs:
+  pangram-api-key:
+    description: "Pangram API key. Store it as a repository secret."
+    required: true
+  github-token:
+    description: "Token used to read the PR and post the comment."
+    required: false
+    default: ${{ github.token }}
+  paths:
+    description: "Comma-separated globs of changed files to scan."
+    required: false
+    default: "**/*.md,**/*.mdx,**/*.txt,**/*.rst"
+  scan-pr-body:
+    description: "Also scan the pull request description."
+    required: false
+    default: "true"
+  min-words:
+    description: "Skip texts shorter than this many words (short texts give unreliable results)."
+    required: false
+    default: "50"
+  max-files:
+    description: "Maximum number of files to scan per run (controls credit usage)."
+    required: false
+    default: "20"
+  fail-threshold:
+    description: "Fail the check if any text's AI fraction (0-1) is at or above this. Leave empty to never fail."
+    required: false
+    default: ""
+  comment:
+    description: "Post or update a sticky comment on the PR."
+    required: false
+    default: "true"
+  model:
+    description: "Pangram model selector."
+    required: false
+    default: "pangram-4"
+
+outputs:
+  max-fraction-ai:
+    description: "Highest AI fraction found across scanned texts (0-1)."
+  flagged-count:
+    description: "Number of texts Pangram labeled AI or Mixed."
+  report:
+    description: "Markdown report."
+
+runs:
+  using: "node20"
+  main: "src/index.js"
