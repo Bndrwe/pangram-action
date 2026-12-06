@@ -42,7 +42,7 @@ async function main() {
     repo,
     pr,
     paths: input("paths", "**/*.md,**/*.mdx,**/*.txt,**/*.rst").split(",").map((s) => s.trim()).filter(Boolean),
-    scanPrBody: input("scan-pr-body", "true") === "true",
+    scanPrBody: input("scan-pr-body", "false") === "true",
     minWords: Number(input("min-words", "50")),
     maxFiles: Number(input("max-files", "20")),
   });

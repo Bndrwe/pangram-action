@@ -18,9 +18,9 @@ inputs:
     required: false
     default: "**/*.md,**/*.mdx,**/*.txt,**/*.rst"
   scan-pr-body:
-    description: "Also scan the pull request description."
+    description: "Also scan the pull request description. Off by default, since descriptions written by coding agents will usually be flagged."
     required: false
-    default: "true"
+    default: "false"
   min-words:
     description: "Skip texts shorter than this many words (short texts give unreliable results)."
     required: false

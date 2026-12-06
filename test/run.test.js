@@ -107,7 +107,7 @@ test("e2e: scans PR, posts sticky comment, updates it on rerun, fails over thres
   const env = (extra = {}) => ({
     GITHUB_EVENT_PATH: eventPath, GITHUB_REPOSITORY: "acme/site", GITHUB_API_URL: gUrl, PANGRAM_API_URL: pUrl,
     GITHUB_OUTPUT: path.join(dir, "out"), GITHUB_STEP_SUMMARY: path.join(dir, "summary"),
-    "INPUT_PANGRAM-API-KEY": "pg-key", "INPUT_GITHUB-TOKEN": "gh-token", ...extra,
+    "INPUT_PANGRAM-API-KEY": "pg-key", "INPUT_GITHUB-TOKEN": "gh-token", "INPUT_SCAN-PR-BODY": "true", ...extra,
   });
 
   try {
@@ -149,4 +149,20 @@ test("e2e: non-PR event is a no-op warning", async () => {
   const r = await runAction({ GITHUB_EVENT_PATH: path.join(dir, "e.json"), "INPUT_PANGRAM-API-KEY": "k" });
   assert.strictEqual(r.code, 0);
   assert.match(r.out, /Not a pull_request event/);
+});
+
+test("e2e: PR description is skipped by default", async () => {
+  const { pangram, github, state } = mockServers();
+  const [pUrl, gUrl] = await Promise.all([listen(pangram), listen(github)]);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pangram-"));
+  const eventPath = path.join(dir, "event.json");
+  fs.writeFileSync(eventPath, JSON.stringify({ pull_request: { number: 7, body: AI_TEXT, head: { sha: "abc123" } } }));
+  try {
+    const r = await runAction({ GITHUB_EVENT_PATH: eventPath, GITHUB_REPOSITORY: "acme/site", GITHUB_API_URL: gUrl, PANGRAM_API_URL: pUrl, "INPUT_PANGRAM-API-KEY": "pg-key", "INPUT_GITHUB-TOKEN": "gh-token" });
+    assert.strictEqual(r.code, 0, r.out);
+    assert.strictEqual(Object.keys(state.tasks).length, 2, "only the two long doc files");
+    assert.ok(!state.comments[0].body.includes("PR description"));
+  } finally {
+    pangram.close(); github.close();
+  }
 });

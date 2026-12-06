@@ -1,8 +1,8 @@
 # Pangram AI Text Check
 
-A GitHub Action that runs [Pangram](https://www.pangram.com) AI detection on every pull request. It scans the PR description and any changed Markdown or docs, then posts one comment listing a verdict per file and the passages most likely written by AI.
+A GitHub Action that runs [Pangram](https://www.pangram.com) AI detection on every pull request. It scans changed Markdown and docs (and, if you turn it on, the PR description), then posts one comment listing a verdict per file and the passages most likely written by AI.
 
-I wrote it for repos where prose matters: docs, blogs, changelogs, and open-source projects getting AI-generated PRs.
+I wrote it for repos where prose matters: docs, blogs, changelogs, and marketing sites. It never looks at code.
 
 ## What it posts
 
@@ -11,7 +11,7 @@ I wrote it for repos where prose matters: docs, blogs, changelogs, and open-sour
 >
 > | Source | Verdict | AI | AI-assisted | Human |
 > |---|---|---|---|---|
-> | PR description | 🟢 Human Written | 0% | 0% | 100% |
+> | `blog/release-notes.md` | 🟢 Human Written | 0% | 0% | 100% |
 > | `docs/launch-post.md` | 🔴 AI Generated | 97% | 3% | 0% |
 > | `CHANGELOG.md` | 🟢 Human Written | 0% | 0% | 100% |
 
@@ -30,7 +30,7 @@ Use it as `Bndrwe/pangram-action@v1`.
 |---|---|---|
 | `pangram-api-key` | required | Your Pangram API key |
 | `paths` | `**/*.md,**/*.mdx,**/*.txt,**/*.rst` | Globs of changed files to scan |
-| `scan-pr-body` | `true` | Also scan the PR description |
+| `scan-pr-body` | `false` | Also scan the PR description. Off by default because PRs from coding agents would get flagged every time |
 | `min-words` | `50` | Skip short texts (unreliable) |
 | `max-files` | `20` | Cap files per run to control credit use |
 | `fail-threshold` | empty | Fail the check if any text is ≥ this AI fraction (0 to 1) |
